@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Частые вопросы — Организация игр</title>
+  <style>
+    :root {
+      --bg-top: #0b3b8c;
+      --bg-bottom: #07255a;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --accent: #4da3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 40px 16px 64px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    p {
+      color: var(--text-main);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(77, 163, 255, 0.18);
+      border: 1px solid rgba(77, 163, 255, 0.45);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-link.secondary {
+      background: var(--card-bg);
+      border-color: var(--card-border);
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 24px 12px 48px;
+      }
+
+      header,
+      section {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Организация игр • Вопросы и ответы</div>
+      <h1>Частые вопросы (FAQ)</h1>
+      <p class="lead">
+        Коротко о том, как устроены встречи, чего ждать новичку и как записаться на игру.
+      </p>
+    </header>
+
+    <section>
+      <h2>Можно прийти вообще без опыта?</h2>
+      <p>
+        Да, спокойно. Перед началом раунда ведущий коротко объяснит логику игры и роль каждого, поэтому не нужно учить сложные таблицы заранее.
+      </p>
+    </section>
+
+    <section>
+      <h2>Неловко прийти одному, никого не зная?</h2>
+      <p>
+        Это нормально волноваться перед первой встречей. За столом все быстро включаются в разговор и обсуждение — общий сюжет и игровые задачи сближают быстрее обычного знакомства.
+      </p>
+    </section>
+
+    <section>
+      <h2>Нужно ли приносить свой реквизит или колоды?</h2>
+      <p>
+        Нет, ничего специального не требуется. Весь процесс организуется на месте, а ключевое — ваше внимание, речь и уважение к остальным игрокам.
+      </p>
+    </section>
+
+    <section>
+      <h2>Как записаться и что делать, если планы поменялись?</h2>
+      <p>
+        Следи за анонсами в группе ВК и голосуй в опросе, а детали уточняй в чате. Если записался, но не получается прийти — напиши заранее, чтобы место за столом мог занять другой участник.
+      </p>
+    </section>
+
+    <section>
+      <h2>Что если я опоздаю или захочу уйти пораньше?</h2>
+      <p>
+        Старайся приходить к началу сбора, чтобы не тормозить старт раундов. Если нужно уйти раньше или задерживаешься — предупреди ведущего и чат, чтобы мы сразу скорректировали состав стола.
+      </p>
+      <div class="actions">
+        <a class="btn-link" href="./index.html">← На главную</a>
+        <a class="btn-link secondary" href="./rules.html">Правила игры</a>
+      </div>
+    </section>
+
+    <footer>
+      Организация игр • Петрозаводск
+    </footer>
+  </div>
+</body>
+</html>

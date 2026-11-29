@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зачем нужны живые игры — Организация игр</title>
+  <style>
+    :root {
+      --bg-top: #0b3b8c;
+      --bg-bottom: #07255a;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --accent: #4da3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 40px 16px 64px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    article {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    p {
+      color: var(--text-main);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 24px 12px 48px;
+      }
+
+      header,
+      article {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Организация игр • Заметки за столом</div>
+      <h1>Почему живые игры заряжают лучше скролла ленты</h1>
+      <p class="lead">
+        Небольшой текст о том, зачем нам встречи за общим столом, живая речь и простые игры без лишней суеты.
+      </p>
+    </header>
+
+    <article>
+      <h2>1. Перезагрузка от экранов и шума</h2>
+      <p>
+        В будни мы постоянно смотрим в телефон или монитор, отвечаем на сообщения на бегу и держим в голове кучу мелких задач. За столом в мафии всё проще: нужно слушать людей рядом, следить за ходом мыслей и быть здесь и сейчас.
+      </p>
+      <p>
+        Даже пара часов такой игры переключает внимание лучше, чем бесконечное листание ленты перед сном.
+      </p>
+    </article>
+
+    <article>
+      <h2>2. Живая речь вместо сухих переписок</h2>
+      <p>
+        В чатах легко недопонять интонацию или затеряться среди десятков сообщений. Вживую всё иначе: видно, как человек волнуется, шутит, доказывает свою позицию или вовремя берёт паузу.
+      </p>
+      <p>
+        Это отличный способ прокачать спокойную речь, умение слушать других и не бояться высказать мысль.
+      </p>
+    </article>
+
+    <article>
+      <h2>3. Свой круг и лёгкое общение без напряга</h2>
+      <p>
+        Не всем легко знакомиться на шумных вечеринках или в формате «по делу». Игра даёт общий повод собраться, посмеяться над неожиданными поворотами раунда и найти знакомых, с которыми приятно пересекаться не только в сети.
+      </p>
+      <p>
+        Когда правила понятные и нет лишнего пафоса, в игру легко влиться и тем, кто играет давно, и тем, кто пришёл впервые.
+      </p>
+      <a class="back-link" href="./index.html">← Вернуться на главную</a>
+    </article>
+
+    <footer>
+      Организация игр • Блог сообщества
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Организация игр — Мафия и живые встречи</title>
+  <style>
+    :root {
+      --bg-top: #0b3b8c;
+      --bg-bottom: #07255a;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(255, 255, 255, 0.14);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --accent: #4da3ff;
+      --blog-bg: linear-gradient(135deg, rgba(77, 163, 255, 0.28) 0%, rgba(26, 115, 232, 0.18) 100%);
+      --blog-border: rgba(125, 196, 255, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 40px 16px 64px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .link-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(77, 163, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .link-card.primary {
+      grid-column: span 2;
+      background: rgba(77, 163, 255, 0.16);
+      border-color: rgba(77, 163, 255, 0.45);
+    }
+
+    .link-card.blog-spotlight {
+      grid-column: span 2;
+      background: var(--blog-bg);
+      border: 1.5px solid var(--blog-border);
+      box-shadow: 0 12px 32px rgba(15, 98, 254, 0.28);
+      padding: 24px 22px;
+    }
+
+    .link-card.blog-spotlight:hover {
+      border-color: #9ed0ff;
+      box-shadow: 0 16px 36px rgba(77, 163, 255, 0.38);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #4da3ff;
+      color: #051c44;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .link-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .blog-spotlight .link-title {
+      font-size: 21px;
+    }
+
+    .link-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .blog-spotlight .link-desc {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+    }
+
+    .link-action {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .blog-spotlight .link-action {
+      color: #b8dcff;
+      font-size: 14px;
+    }
+
+    .info-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .info-box strong {
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 12px 48px;
+      }
+
+      header,
+      .link-card,
+      .link-card.blog-spotlight,
+      .info-box {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .link-card.primary,
+      .link-card.blog-spotlight {
+        grid-column: span 1;
+      }
+    }
+
+    .location-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.location-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.location-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.location-address {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.location-address strong {
+  color: #ffffff;
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.loc-btn {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(77, 163, 255, 0.18);
+  border: 1px solid rgba(77, 163, 255, 0.45);
+  border-radius: 10px;
+  padding: 8px 14px;
+  transition: background 0.15s ease;
+}
+
+.loc-btn:hover {
+  background: rgba(77, 163, 255, 0.28);
+}
+
+.loc-btn.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--card-border);
+  color: var(--text-muted);
+}
+
+.map-frame-wrap {
+  width: 100%;
+  height: 290px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: #061d46;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .location-card {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .map-frame-wrap {
+    height: 230px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Сообщество • Мафия и живые встречи</div>
+      <h1>Организация игр</h1>
+      <p class="lead">
+        Живые встречи, игра в мафию и ламповая компания без лишнего реквизита и сложных правил. Все ключевые разделы и ссылки собраны здесь.
+      </p>
+    </header>
+
+    <section class="location-card" aria-label="Адрес и карта">
+        <div class="location-top">
+          <div>
+            <div class="eyebrow">Локация встреч</div>
+            <div class="location-title">Где собираемся</div>
+            <div class="location-address">Адрес: <strong id="rigachina-addr">Петрозаводск, ул. Ригачина, 47</strong></div>
+          </div>
+          <div class="location-actions">
+            <button type="button" class="loc-btn ghost" id="copy-addr-btn">Скопировать адрес</button>
+            <a
+              class="loc-btn"
+              href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B8%D0%B3%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%2C%2047"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Открыть в картах →
+            </a>
+          </div>
+        </div>
+      
+        <div class="map-frame-wrap">
+          <iframe
+            title="Карта: Петрозаводск, ул. Ригачина, 47"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=34.3100%2C61.7620%2C34.3650%2C61.7880&amp;layer=mapnik"
+          ></iframe>
+        </div>
+      </section>
+      
+      <script>
+        (function () {
+          const btn = document.getElementById("copy-addr-btn");
+          const addrEl = document.getElementById("rigachina-addr");
+          if (!btn || !addrEl) return;
+      
+          btn.addEventListener("click", async function () {
+            const text = addrEl.textContent.trim();
+            try {
+              await navigator.clipboard.writeText(text);
+              const oldText = btn.textContent;
+              btn.textContent = "Скопировано";
+              setTimeout(() => {
+                btn.textContent = oldText;
+              }, 1600);
+            } catch (e) {
+              btn.textContent = text;
+            }
+          });
+        })();
+      </script>
+
+    <main class="links-grid">
+      <a class="link-card primary" href="https://vk.com/ptz_g" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="link-title">Группа ВКонтакте — анонсы и запись</div>
+          <div class="link-desc">Актуальные встречи, опросы по явке и вся свежая движуха сообщества (@ptz_g).</div>
+        </div>
+        <div class="link-action">Открыть группу ВК →</div>
+      </a>
+
+      
+
+      <a class="link-card blog-spotlight" href="./blog.html">
+        <div>
+          <span class="badge">Блог • Почитать</span>
+          <div class="link-title">Зачем нужны живые игры: перезагрузка без экранов</div>
+          <div class="link-desc">Короткие заметки о том, почему живая речь и игры за столом заряжают лучше скролла ленты и помогают легко найти свой круг.</div>
+        </div>
+        <div class="link-action">Читать заметки блога →</div>
+      </a>
+      
+
+      <a class="link-card" href="./rules.html">
+        <div>
+          <div class="link-title">Правила игры</div>
+          <div class="link-desc">Как проходят раунды, тайминг, тишина ночью и поведение за столом.</div>
+        </div>
+        <div class="link-action">Читать правила →</div>
+      </a>
+
+      <a class="link-card" href="./agreement.html">
+        <div>
+          <div class="link-title">Условия участия</div>
+          <div class="link-desc">Формат встреч, поведение за столом, архив фото и связь.</div>
+        </div>
+        <div class="link-action">Открыть условия →</div>
+      </a>
+
+      <a class="link-card" href="https://vk.me/join/LcNmDGny5SJ7rM71bBsyHVy4yKbQV2fmodo=" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="link-title">Чат игроков</div>
+          <div class="link-desc">Обсуждение встреч, уточнение деталей и быстрая связь перед игрой.</div>
+        </div>
+        <div class="link-action">Перейти в чат →</div>
+      </a>
+
+      <a class="link-card" href="https://vk.ru/albums-243810613" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="link-title">Архив встреч</div>
+          <div class="link-desc">Фотографии и моменты с прошедших игр в альбоме сообщества.</div>
+        </div>
+        <div class="link-action">Смотреть архив →</div>
+      </a>
+
+      <a class="link-card" href="https://vk.ru/albums-243810613" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="link-title">Видео с мероприятий</div>
+          <div class="link-desc">Видео и моменты с прошедших игр в альбоме сообщества.</div>
+        </div>
+        <div class="link-action">Перейти</div>
+      </a>
+
+    <a class="link-card" href="./about.html">
+        <div>
+          <div class="link-title">О проекте</div>
+          <div class="link-desc">Как устроены встречи, наш подход к играм и организатор.</div>
+        </div>
+        <div class="link-action">Подробнее →</div>
+      </a>
+
+      <a class="link-card" href="./faq.html">
+        <div>
+          <div class="link-title">Частые вопросы (FAQ)</div>
+          <div class="link-desc">Для новичков: как проходит игра, запись, опоздания и первый визит.</div>
+        </div>
+        <div class="link-action">Открыть FAQ →</div>
+      </a>
+    </main>
+
+
+    <div class="info-box">
+      <strong>Важно перед встречей:</strong> запись и актуальные детали всегда проверяй в закреплённом посте группы. Если планы меняются — предупреждай заранее, чтобы место за столом не простаивало.
+    </div>
+
+    <footer>
+      Организация игр • Главная страница
+    </footer>
+  </div>
+</body>
+</html>
