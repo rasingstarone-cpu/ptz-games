@@ -1,447 +1,508 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Организация игр — Мафия и живые встречи</title>
-  <style>
-    :root {
-      --bg-top: #0b3b8c;
-      --bg-bottom: #07255a;
-      --card-bg: rgba(255, 255, 255, 0.08);
-      --card-hover: rgba(255, 255, 255, 0.14);
-      --card-border: rgba(255, 255, 255, 0.16);
-      --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.78);
-      --accent: #4da3ff;
-      --blog-bg: linear-gradient(135deg, rgba(77, 163, 255, 0.28) 0%, rgba(26, 115, 232, 0.18) 100%);
-      --blog-border: rgba(125, 196, 255, 0.65);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клуб 47 — мафия и живые встречи в Петрозаводске</title>
+<meta name="description" content="Клуб 47: игра в мафию и живые встречи в Петрозаводске, ул. Ригачина, 47.">
+<meta name="theme-color" content="#07255a">
+<style>
+/* ============ 1. ТОКЕНЫ ============ */
+:root{
+  --bg-top:#0b3b8c; --bg-bottom:#07255a;
+  --accent:#4da3ff; --neon:#00e5ff;
+  --text:#fff; --muted:#b9d3f5;
+  --glass:rgba(255,255,255,.07); --line:rgba(120,190,255,.25);
+  --r:18px; --maxw:1120px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);color:var(--text);line-height:1.6;min-height:100vh;
+  background:
+    linear-gradient(rgba(77,163,255,.06) 1px,transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg,rgba(77,163,255,.06) 1px,transparent 1px) 0 0/44px 44px,
+    linear-gradient(180deg,var(--bg-top),var(--bg-bottom)) fixed}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:8px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:28px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em}
+.tile .ic{color:var(--neon)}
+.bub{color:var(--neon)}
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;
+  border-radius:999px;border:1px solid var(--accent);font:inherit;font-weight:700;text-decoration:none;
+  color:#fff;background:transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--neon));color:#032046;border:0;
+  box-shadow:0 0 24px rgba(0,229,255,.35)}
+.btn-primary:hover{box-shadow:0 0 36px rgba(0,229,255,.6)}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.5;
-      padding: 40px 16px 64px;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    header {
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      border-radius: 18px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-
-    .lead {
-      color: var(--text-muted);
-      font-size: 16px;
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .link-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--text-main);
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .link-card:hover {
-      background: var(--card-hover);
-      border-color: rgba(77, 163, 255, 0.55);
-      transform: translateY(-2px);
-    }
-
-    .link-card.primary {
-      grid-column: span 2;
-      background: rgba(77, 163, 255, 0.16);
-      border-color: rgba(77, 163, 255, 0.45);
-    }
-
-    .link-card.blog-spotlight {
-      grid-column: span 2;
-      background: var(--blog-bg);
-      border: 1.5px solid var(--blog-border);
-      box-shadow: 0 12px 32px rgba(15, 98, 254, 0.28);
-      padding: 24px 22px;
-    }
-
-    .link-card.blog-spotlight:hover {
-      border-color: #9ed0ff;
-      box-shadow: 0 16px 36px rgba(77, 163, 255, 0.38);
-    }
-
-    .badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: #4da3ff;
-      color: #051c44;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .link-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .blog-spotlight .link-title {
-      font-size: 21px;
-    }
-
-    .link-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .blog-spotlight .link-desc {
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 15px;
-    }
-
-    .link-action {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .blog-spotlight .link-action {
-      color: #b8dcff;
-      font-size: 14px;
-    }
-
-    .info-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .info-box strong {
-      color: var(--text-main);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-top: 28px;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 24px 12px 48px;
-      }
-
-      header,
-      .link-card,
-      .link-card.blog-spotlight,
-      .info-box {
-        padding: 18px 16px;
-        border-radius: 14px;
-      }
-
-      .links-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .link-card.primary,
-      .link-card.blog-spotlight {
-        grid-column: span 1;
-      }
-    }
-
-    .location-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 22px 24px;
-  margin-bottom: 20px;
+/* ============ 2. ШАПКА ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(7,37,90,.8);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
+.logo b{color:var(--neon);text-shadow:0 0 14px var(--neon)}
+nav ul{display:flex;gap:6px;list-style:none;padding:0}
+nav a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted)}
+nav a:hover,nav a.active{color:#fff;background:var(--glass)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--glass);color:#fff;font-size:1.3rem;cursor:pointer}
+@media(max-width:760px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:64px;background:var(--bg-bottom);border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s}
+  nav.open{max-height:320px}
+  nav ul{flex-direction:column;padding:10px 20px 16px}
 }
 
-.location-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 14px;
-}
+/* ============ 3. HERO ============ */
+.hero{padding:48px 0 24px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(3rem,13vw,6rem);line-height:1;letter-spacing:.02em;
+  text-shadow:0 0 30px rgba(0,229,255,.35)}
+.hero h2.sub{font-size:clamp(1.15rem,3.5vw,1.6rem);color:var(--neon);margin:12px 0 14px}
+.hero p{color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.visual{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto;overflow:hidden;
+  border-radius:28px;border:1px solid var(--neon);box-shadow:0 0 50px rgba(0,229,255,.25),inset 0 0 40px rgba(77,163,255,.2);
+  background:radial-gradient(circle at 30% 20%,#1a63c9,#08275f 70%)}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Фолбэк показывается, пока нет ./hero-club47.jpg */
+.fallback{position:absolute;inset:0;display:grid;place-items:center}
+.fallback .num{font-size:clamp(6rem,28vw,10rem);font-weight:900;color:transparent;
+  -webkit-text-stroke:2px var(--neon);filter:drop-shadow(0 0 16px var(--neon));animation:pulse 3.5s ease-in-out infinite}
+.fallback .card{position:absolute;width:26%;aspect-ratio:2/3;border-radius:12px;border:1px solid var(--accent);
+  background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:2rem;color:var(--neon)}
+.c1{left:10%;top:10%;transform:rotate(-14deg)}.c2{right:10%;bottom:10%;transform:rotate(12deg)}
+@keyframes pulse{50%{filter:drop-shadow(0 0 30px var(--neon));opacity:.85}}
 
-.location-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
+/* ============ 4. БЛИЖАЙШАЯ ВСТРЕЧА ============ */
+.spot{padding:28px;border-color:var(--neon);box-shadow:0 0 40px rgba(77,163,255,.3),inset 0 0 30px rgba(0,229,255,.06);
+  display:grid;gap:24px}
+@media(min-width:860px){.spot{grid-template-columns:1fr 1.2fr auto;align-items:center}}
+.status{display:inline-block;padding:2px 12px;border-radius:999px;background:rgba(0,229,255,.15);
+  color:var(--neon);font-size:.85rem;margin-bottom:8px}
+.when{font-size:1.4rem;font-weight:700}
+.timer{display:flex;gap:10px}
+.timer div{flex:1;text-align:center;padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.timer b{display:block;font-size:1.7rem;color:var(--neon);font-variant-numeric:tabular-nums}
+.timer span{font-size:.75rem;color:var(--muted)}
+.seats{margin-top:8px;color:var(--muted)}.seats b{color:#fff}
 
-.location-address {
-  font-size: 15px;
-  color: var(--text-muted);
-}
+/* ============ 5. РАЗДЕЛЫ ============ */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tile{padding:22px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;text-decoration:none;display:block}
+.tile:hover{transform:translateY(-4px);border-color:var(--neon);box-shadow:0 8px 30px rgba(0,229,255,.18)}
+.tile .ic{font-size:1.8rem}
+.tile h3{margin:8px 0 4px;font-size:1.15rem}
+.tile p{color:var(--muted);font-size:.95rem}
 
-.location-address strong {
-  color: #ffffff;
-}
+/* Модальное окно */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(3,15,40,.75);backdrop-filter:blur(4px)}
+.modal.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:min(680px,100%);max-height:88vh;overflow:auto;padding:28px;background:#0a2e6b;
+  border:1px solid var(--neon);border-radius:var(--r);box-shadow:0 0 60px rgba(0,229,255,.25);animation:rise .25s}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.sheet h3{font-size:1.5rem;margin-bottom:12px}
+.sheet p,.sheet li{color:var(--muted);margin-bottom:10px}
+.sheet ul,.sheet ol{padding-left:20px}
+.sheet details{margin-bottom:8px;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.2)}
+.sheet summary{cursor:pointer;font-weight:600;color:#fff}
+.mnav{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
+.mnav .btn{min-height:40px;padding:0 16px}
 
-.location-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+/* ============ 6. КАРТА ============ */
+.loc{display:grid;gap:20px}
+@media(min-width:860px){.loc{grid-template-columns:.8fr 1.2fr}}
+.addr{padding:26px}
+.addr .big{font-size:1.3rem;font-weight:700;margin:8px 0 18px}
+.addr .row{display:flex;flex-wrap:wrap;gap:10px}
+.map{min-height:320px;overflow:hidden;padding:0}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
 
-.loc-btn {
-  display: inline-block;
-  text-decoration: none;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-main);
-  background: rgba(77, 163, 255, 0.18);
-  border: 1px solid rgba(77, 163, 255, 0.45);
-  border-radius: 10px;
-  padding: 8px 14px;
-  transition: background 0.15s ease;
-}
+/* ============ 7. ПОДВАЛ ============ */
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center;font-size:.95rem}
+footer a{color:var(--neon)}
 
-.loc-btn:hover {
-  background: rgba(77, 163, 255, 0.28);
-}
 
-.loc-btn.ghost {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--card-border);
-  color: var(--text-muted);
-}
+/* Фоновая анимация стола в hero */
+.hero{position:relative;overflow:hidden}
+#table-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid>div:first-child{text-shadow:0 2px 14px rgba(3,15,40,.9)}
 
-.map-frame-wrap {
-  width: 100%;
-  height: 290px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--card-border);
-  background: #061d46;
-}
+/* Цена */
+.price{padding:30px;text-align:center;border-color:var(--accent)}
+.price .sum{font-size:clamp(2.6rem,9vw,4.2rem);font-weight:900;color:var(--neon);text-shadow:0 0 24px rgba(0,229,255,.5)}
+.price .sum s{font-size:.4em;color:var(--muted);margin-right:10px;text-shadow:none}
+.price p{color:var(--muted);max-width:56ch;margin:6px auto 18px}
 
-.map-frame-wrap iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
-@media (max-width: 520px) {
-  .location-card {
-    padding: 18px 16px;
-    border-radius: 14px;
-  }
-
-  .map-frame-wrap {
-    height: 230px;
-  }
-}
-  </style>
+/* Плавающее меню-«пузырьки» */
+.fab-wrap{position:fixed;right:18px;bottom:18px;z-index:80;width:60px;height:60px}
+.fab{position:absolute;right:0;bottom:0;width:60px;height:60px;border-radius:50%;border:1px solid var(--neon);cursor:pointer;
+  font-size:1.6rem;color:#032046;background:linear-gradient(135deg,var(--accent),var(--neon));box-shadow:0 0 24px rgba(0,229,255,.5);
+  transition:transform .3s}
+.fab-wrap.open .fab{transform:rotate(90deg)}
+.bub{position:absolute;right:6px;bottom:6px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  text-decoration:none;font-size:1.3rem;background:#0a2e6b;border:1px solid var(--neon);box-shadow:0 0 16px rgba(0,229,255,.35);
+  opacity:0;pointer-events:none;transform:translate(0,0) scale(.3);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s;transition-delay:calc(var(--i)*.05s)}
+.fab-wrap.open .bub{opacity:1;pointer-events:auto;transform:translate(0,calc(-62px*var(--n))) scale(1)}
+.bub i{position:absolute;right:58px;white-space:nowrap;font-style:normal;font-size:.8rem;padding:3px 10px;border-radius:999px;
+  background:rgba(7,37,90,.95);border:1px solid var(--line);color:#fff;opacity:0;transition:opacity .2s}
+.fab-wrap.open .bub i{opacity:1}
+footer{padding-bottom:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">Сообщество • Мафия и живые встречи</div>
-      <h1>Организация игр</h1>
-      <p class="lead">
-        Живые встречи, игра в мафию и ламповая компания без лишнего реквизита и сложных правил. Все ключевые разделы и ссылки собраны здесь.
-      </p>
-    </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 5 5"/></symbol>
+<symbol id="i-rules" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></symbol>
+<symbol id="i-spade" viewBox="0 0 24 24"><path d="M12 3c4 4 8 6.5 8 10a4 4 0 01-7 2.5c.2 2 .8 3.5 2 5.5H9c1.2-2 1.8-3.5 2-5.5A4 4 0 014 13c0-3.5 4-6 8-10z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.5A4 4 0 0112 8a4 4 0 018 1.5C20 15 12 20 12 20z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.8-2.5 2-2.5 4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
 
-    <section class="location-card" aria-label="Адрес и карта">
-        <div class="location-top">
-          <div>
-            <div class="eyebrow">Локация встреч</div>
-            <div class="location-title">Где собираемся</div>
-            <div class="location-address">Адрес: <strong id="rigachina-addr">Петрозаводск, ул. Ригачина, 47</strong></div>
-          </div>
-          <div class="location-actions">
-            <button type="button" class="loc-btn ghost" id="copy-addr-btn">Скопировать адрес</button>
-            <a
-              class="loc-btn"
-              href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B8%D0%B3%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%2C%2047"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Открыть в картах →
-            </a>
-          </div>
-        </div>
-      
-        <div class="map-frame-wrap">
-          <iframe
-            title="Карта: Петрозаводск, ул. Ригачина, 47"
-            loading="lazy"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=34.3100%2C61.7620%2C34.3650%2C61.7880&amp;layer=mapnik"
-          ></iframe>
-        </div>
-      </section>
-      
-      <script>
-        (function () {
-          const btn = document.getElementById("copy-addr-btn");
-          const addrEl = document.getElementById("rigachina-addr");
-          if (!btn || !addrEl) return;
-      
-          btn.addEventListener("click", async function () {
-            const text = addrEl.textContent.trim();
-            try {
-              await navigator.clipboard.writeText(text);
-              const oldText = btn.textContent;
-              btn.textContent = "Скопировано";
-              setTimeout(() => {
-                btn.textContent = oldText;
-              }, 1600);
-            } catch (e) {
-              btn.textContent = text;
-            }
-          });
-        })();
-      </script>
-
-    <main class="links-grid">
-      <a class="link-card primary" href="https://vk.com/ptz_g" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="link-title">Группа ВКонтакте — анонсы и запись</div>
-          <div class="link-desc">Актуальные встречи, опросы по явке и вся свежая движуха сообщества (@ptz_g).</div>
-        </div>
-        <div class="link-action">Открыть группу ВК →</div>
-      </a>
-
-      
-
-      <a class="link-card blog-spotlight" href="./blog.html">
-        <div>
-          <span class="badge">Блог • Почитать</span>
-          <div class="link-title">Зачем нужны живые игры: перезагрузка без экранов</div>
-          <div class="link-desc">Короткие заметки о том, почему живая речь и игры за столом заряжают лучше скролла ленты и помогают легко найти свой круг.</div>
-        </div>
-        <div class="link-action">Читать заметки блога →</div>
-      </a>
-      
-
-      <a class="link-card" href="./rules.html">
-        <div>
-          <div class="link-title">Правила игры</div>
-          <div class="link-desc">Как проходят раунды, тайминг, тишина ночью и поведение за столом.</div>
-        </div>
-        <div class="link-action">Читать правила →</div>
-      </a>
-
-      <a class="link-card" href="./agreement.html">
-        <div>
-          <div class="link-title">Условия участия</div>
-          <div class="link-desc">Формат встреч, поведение за столом, архив фото и связь.</div>
-        </div>
-        <div class="link-action">Открыть условия →</div>
-      </a>
-
-      <a class="link-card" href="https://vk.me/join/LcNmDGny5SJ7rM71bBsyHVy4yKbQV2fmodo=" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="link-title">Чат игроков</div>
-          <div class="link-desc">Обсуждение встреч, уточнение деталей и быстрая связь перед игрой.</div>
-        </div>
-        <div class="link-action">Перейти в чат →</div>
-      </a>
-
-      <a class="link-card" href="https://vk.ru/albums-243810613" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="link-title">Архив встреч</div>
-          <div class="link-desc">Фотографии и моменты с прошедших игр в альбоме сообщества.</div>
-        </div>
-        <div class="link-action">Смотреть архив →</div>
-      </a>
-
-      <a class="link-card" href="https://vk.ru/albums-243810613" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="link-title">Видео с мероприятий</div>
-          <div class="link-desc">Видео и моменты с прошедших игр в альбоме сообщества.</div>
-        </div>
-        <div class="link-action">Перейти</div>
-      </a>
-
-    <a class="link-card" href="./about.html">
-        <div>
-          <div class="link-title">О проекте</div>
-          <div class="link-desc">Как устроены встречи, наш подход к играм и организатор.</div>
-        </div>
-        <div class="link-action">Подробнее →</div>
-      </a>
-
-      <a class="link-card" href="./faq.html">
-        <div>
-          <div class="link-title">Частые вопросы (FAQ)</div>
-          <div class="link-desc">Для новичков: как проходит игра, запись, опоздания и первый визит.</div>
-        </div>
-        <div class="link-action">Открыть FAQ →</div>
-      </a>
-    </main>
-
-
-    <div class="info-box">
-      <strong>Важно перед встречей:</strong> запись и актуальные детали всегда проверяй в закреплённом посте группы. Если планы меняются — предупреждай заранее, чтобы место за столом не простаивало.
-    </div>
-
-    <footer>
-      Организация игр • Главная страница
-    </footer>
+<!-- ===== ШАПКА ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">КЛУБ <b>47</b></a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    <nav id="nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#about" data-modal="about">О клубе</a></li>
+        <li><a href="#sections" data-modal="rules">Правила</a></li>
+        <li><a href="#sections" data-modal="blog">Блог</a></li>
+        <li><a href="#map">Карта</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
+
+<main id="top">
+<!-- ===== HERO ===== -->
+<div class="hero">
+<canvas id="table-bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>КЛУБ 47</h1>
+      <h2 class="sub">Мафия и живые встречи в Петрозаводске</h2>
+      <p>Собираемся за одним столом, раздаём роли и играем лицом к лицу — без экранов и микрофонов. Новичкам объясняем правила перед первой партией.</p>
+      <div class="cta">
+        <!-- TODO: вставьте ссылку на закреплённый пост ВК с записью -->
+        <a class="btn btn-primary" id="signup" href="https://vk.com/club_47_ptz" target="_blank" rel="noopener">ЗАПИСАТЬСЯ НА ИГРУ</a>
+        <a class="btn" href="#sections" data-modal="rules">Правила игры</a>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="fallback" id="fallback" aria-hidden="true">
+        <div class="card c1"><svg class="i"><use href="#i-spade"/></svg></div><div class="card c2"><svg class="i"><use href="#i-heart"/></svg></div><div class="num">47</div>
+      </div>
+      <!-- Положите hero-club47.jpg рядом с index.html — фолбэк скроется сам -->
+      <img src="./hero-club47.jpg" alt="Игра в мафию в Клубе 47" hidden
+           onload="this.hidden=false;document.getElementById('fallback').hidden=true"
+           onerror="this.remove()">
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== БЛИЖАЙШАЯ ВСТРЕЧА ===== -->
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="glass spot">
+      <div>
+        <span class="status">Идёт набор</span>
+        <div class="when" id="when">—</div>
+        <div class="seats">Свободных мест: <b id="seats">—</b></div>
+      </div>
+      <div class="timer" id="timer" aria-live="off">
+        <div><b id="d">00</b><span>дней</span></div>
+        <div><b id="h">00</b><span>часов</span></div>
+        <div><b id="m">00</b><span>минут</span></div>
+        <div><b id="s">00</b><span>секунд</span></div>
+      </div>
+      <a class="btn btn-primary" id="signup2" href="https://vk.com/club_47_ptz" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЦЕНА ===== -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="glass price">
+      <h2>Сколько стоит вечер</h2>
+      <div class="sum"><s>5 000 ₽</s>500 ₽</div>
+      <p>Всего лишь 500 рублей за вход. Дороже только предательство лучшего друга на третьем круге голосования: оно бесплатно, но обходится дорого. Стол, роли, ведущий и немного драмы включены.</p>
+      <a class="btn btn-primary" href="#top" id="signup3">Записаться</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РАЗДЕЛЫ ===== -->
+<section id="sections">
+  <div class="wrap">
+    <h2>Разделы клуба</h2>
+    <p class="lead">Всё, что нужно знать перед первой игрой. Нажмите на карточку, чтобы открыть раздел.</p>
+    <div class="grid" id="tiles"></div>
+  </div>
+</section>
+
+<!-- ===== КАРТА ===== -->
+<section id="map">
+  <div class="wrap">
+    <h2>Где мы играем</h2>
+    <p class="lead">Встречаемся в центре Петрозаводска.</p>
+    <div class="loc">
+      <div class="glass addr">
+        <div>Адрес</div>
+        <div class="big" id="addr">Петрозаводск, ул. Ригачина, 47</div>
+        <div class="row">
+          <button class="btn btn-primary" id="copy">Скопировать адрес</button>
+          <a class="btn" target="_blank" rel="noopener"
+             href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B8%D0%B3%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%2C%2047">Открыть на карте</a>
+        </div>
+      </div>
+            <div class="glass map">
+        <iframe loading="lazy" title="Карта: ул. Ригачина, 47"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=34.3954%2C61.7711%2C34.4354%2C61.7841&amp;layer=mapnik&amp;marker=61.7776%2C34.4154"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer>
+  <div class="wrap">
+    Клуб 47 • Петрозаводск • <a href="https://vk.ru/club_47_ptz" target="_blank" rel="noopener">ВК @club_47_ptz
+    </a><br>
+    Организатор — Тётушкин Данил Русланович<br>
+    Связь: <a href="https://vk.ru/rasingstar" target="_blank" rel="noopener">ВК организатора</a> • Тел.: <a id="tel" href="#">—</a>
+  </div>
+</footer>
+
+<!-- ===== ПЛАВАЮЩЕЕ МЕНЮ ===== -->
+<div class="fab-wrap" id="fab">
+  <a class="bub" style="--i:0;--n:1" href="https://vk.me/join/LcNmDGny5SJ7rM71bBsyHVy4yKbQV2fmodo=" target="_blank" rel="noopener" aria-label="Чат участников"><svg class="i"><use href="#i-chat"/></svg><i>Чат</i></a>
+  <a class="bub" style="--i:1;--n:2" href="https://vkvideo.ru/@club_47_ptz" target="_blank" rel="noopener" aria-label="Видеоархив"><svg class="i"><use href="#i-video"/></svg><i>Видеоархив</i></a>
+  <a class="bub" style="--i:2;--n:3" href="https://vk.ru/club_47_ptz" target="_blank" rel="noopener" aria-label="Главная страница ВК"><svg class="i"><use href="#i-home"/></svg><i>Главная ВК</i></a>
+  <a class="bub" style="--i:3;--n:4" href="https://vk.ru/albums-243810613" target="_blank" rel="noopener" aria-label="Фотоархив"><svg class="i"><use href="#i-photo"/></svg><i>Фотоархив</i></a>
+  <button class="fab" id="fabBtn" aria-label="Быстрые ссылки" aria-expanded="false"><svg class="i"><use href="#i-chat"/></svg></button>
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="sheet">
+    <h3 id="mtitle"></h3>
+    <div id="mbody"></div>
+    <div class="mnav">
+      <button class="btn" id="prev"><svg class="i"><use href="#i-left"/></svg> Назад</button>
+      <button class="btn" id="close">Закрыть</button>
+      <button class="btn" id="next">Дальше <svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ НАСТРОЙКИ — меняйте здесь ============ */
+const CONFIG = {
+  meeting: "2026-12-12T18:00:00+03:00", // дата и время ближайшей встречи (Петрозаводск, UTC+3)
+  seats: "8 из 12",                     // свободные места
+  vk: "https://vk.ru/club_47_ptz",     // ссылка записи: замените на закреп, напр. https://vk.ru/wall-243810613_XX
+  phone: "",                            // телефон для связи, напр. "+7 900 000-00-00"
+  address: "Петрозаводск, ул. Ригачина, 47"
+};
+
+/* ============ ТЕКСТЫ РАЗДЕЛОВ ============ */
+const SECTIONS = [
+ {id:"rules", icon:"rules", title:"Правила игры", brief:"Роли, фазы и порядок партии.",
+  html:`<p>Мафия — командная игра с тайными ролями. Ведущий раздаёт роли, город днём ищет мафию, мафия ночью выбирает жертву.</p>
+  <ol><li>Ночь: мафия молча выбирает, кого убить; особые роли делают ход.</li>
+  <li>День: игроки обсуждают и голосованием отправляют одного подозреваемого из игры.</li>
+  <li>Победа: город — когда выбыла вся мафия; мафия — когда её не меньше, чем мирных.</li></ol>
+  <p>Клубные уточнения (дополнительные роли, время речи) — <b>заполните под ваш формат</b>.</p>`},
+ {id:"terms", icon:"ticket", title:"Условия участия", brief:"Как записаться и что взять с собой.",
+  html:`<ul><li>Запись — через пост в группе ВК.</li><li>Возраст, взнос и правила отмены — <b>уточните здесь</b>.</li>
+  <li>Приходите за 10–15 минут до начала.</li><li>Уважаем друг друга: без оскорблений и подсказок «из-за стола».</li></ul>`},
+ {id:"blog", icon:"pen", title:"Блог о пользе живых игр", brief:"Зачем играть лицом к лицу.",
+  html:`<p>Живая игра тренирует то, чего не хватает в переписках: умение слушать, аргументировать и держать эмоции под контролем.</p>
+  <p>Здесь вы знакомитесь с людьми без неловкости — общий сюжет партии сам задаёт тему разговора.</p>
+  <p><i>Добавьте сюда свои статьи или ссылки на посты ВК.</i></p>`},
+ {id:"about", icon:"spade", title:"О проекте", brief:"Кто мы и зачем собираемся.",
+  html:`<p>Клуб 47 — сообщество любителей мафии в Петрозаводске. Играем по адресу ул. Ригачина, 47.</p>
+  <p>Организатор — Тётушкин Данил Русланович. Новости и записи — в группе ВК @club_47_ptz.</p>`},
+ {id:"faq", icon:"help", title:"Частые вопросы", brief:"Ответы для новичков.",
+  html:`<details><summary>Нужно ли уметь играть?</summary><p>Нет, правила объясняем перед партией.</p></details>
+  <details><summary>Можно прийти одному?</summary><p>Да, большинство гостей приходят без компании.</p></details>
+  <details><summary>Сколько длится вечер?</summary><p>Обычно несколько партий — уточняйте в анонсе.</p></details>
+  <details><summary>Как записаться?</summary><p>Через пост в ВК или кнопку «Записаться» на этой странице.</p></details>`},
+ {id:"chat", icon:"chat", title:"Чат игроков и архив ВК", brief:"Общение и прошлые анонсы.",
+  html:`<p>Общаемся и храним память о встречах во ВКонтакте.</p>
+  <p><a class="btn btn-primary" href="https://vk.me/join/LcNmDGny5SJ7rM71bBsyHVy4yKbQV2fmodo=" target="_blank" rel="noopener">Чат участников</a></p>
+  <p><a class="btn" href="https://vk.ru/albums-243810613" target="_blank" rel="noopener">Фотоархив</a>
+  <a class="btn" href="https://vkvideo.ru/@club_47_ptz" target="_blank" rel="noopener">Видеоархив</a>
+  <a class="btn" href="https://vk.ru/club_47_ptz" target="_blank" rel="noopener">Группа ВК</a></p>`}
+];
+
+/* ============ РЕНДЕР КАРТОЧЕК ============ */
+const tiles = document.getElementById("tiles");
+tiles.innerHTML = SECTIONS.map(s =>
+  `<button class="glass tile" data-modal="${s.id}"><div class="ic"><svg class="i"><use href="#i-${s.icon}"/></svg></div><h3>${s.title}</h3><p>${s.brief}</p></button>`).join("");
+
+/* ============ МОДАЛКА ============ */
+const modal = document.getElementById("modal");
+let cur = 0, lastFocus = null;
+function openModal(id){
+  cur = Math.max(0, SECTIONS.findIndex(s => s.id === id));
+  const s = SECTIONS[cur];
+  document.getElementById("mtitle").innerHTML = '<svg class="i" style="color:var(--neon)"><use href="#i-' + s.icon + '"/></svg> ' + s.title;
+  document.getElementById("mbody").innerHTML = s.html;
+  if(!modal.classList.contains("open")){ lastFocus = document.activeElement; }
+  modal.classList.add("open"); document.body.style.overflow = "hidden";
+  document.getElementById("close").focus();
+}
+function closeModal(){ modal.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); }
+const step = d => openModal(SECTIONS[(cur + d + SECTIONS.length) % SECTIONS.length].id);
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-modal]");
+  if(t){ e.preventDefault(); openModal(t.dataset.modal); nav.classList.remove("open"); }
+  if(e.target === modal) closeModal();
+});
+document.getElementById("close").onclick = closeModal;
+document.getElementById("prev").onclick = () => step(-1);
+document.getElementById("next").onclick = () => step(1);
+document.addEventListener("keydown", e => {
+  if(!modal.classList.contains("open")) return;
+  if(e.key === "Escape") closeModal();
+  if(e.key === "ArrowLeft") step(-1);
+  if(e.key === "ArrowRight") step(1);
+});
+
+/* ============ МЕНЮ ============ */
+const nav = document.getElementById("nav"), burger = document.getElementById("burger");
+burger.onclick = () => burger.setAttribute("aria-expanded", nav.classList.toggle("open"));
+nav.addEventListener("click", e => { if(e.target.tagName === "A") nav.classList.remove("open"); });
+
+/* ============ ССЫЛКИ ЗАПИСИ ============ */
+["signup","signup2","signup3"].forEach(id => { const a = document.getElementById(id); if(a){ a.href = CONFIG.vk; a.target = "_blank"; a.rel = "noopener"; } });
+const tel = document.getElementById("tel");
+if(CONFIG.phone){ tel.textContent = CONFIG.phone; tel.href = "tel:" + CONFIG.phone.replace(/[^+\d]/g,""); }
+else { tel.textContent = "уточняйте в ВК"; tel.href = "https://vk.ru/rasingstar"; }
+
+/* ============ ОБРАТНЫЙ ОТСЧЁТ ============ */
+const target = new Date(CONFIG.meeting).getTime();
+document.getElementById("when").textContent = new Date(target).toLocaleString("ru-RU",
+  {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+document.getElementById("seats").textContent = CONFIG.seats;
+const pad = n => String(n).padStart(2, "0");
+function tick(){
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 864e5); diff %= 864e5;
+  const h = Math.floor(diff / 36e5); diff %= 36e5;
+  const m = Math.floor(diff / 6e4), s = Math.floor(diff % 6e4 / 1e3);
+  ["d","h","m","s"].forEach((id,i) => document.getElementById(id).textContent = pad([d,h,m,s][i]));
+}
+tick(); setInterval(tick, 1000);
+
+/* ============ КОПИРОВАНИЕ АДРЕСА ============ */
+const copyBtn = document.getElementById("copy");
+copyBtn.onclick = async () => {
+  try{ await navigator.clipboard.writeText(CONFIG.address); }
+  catch{ const r = document.createRange(); r.selectNodeContents(document.getElementById("addr"));
+         const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); }
+  copyBtn.textContent = "Скопировано";
+  setTimeout(() => copyBtn.textContent = "Скопировать адрес", 2000);
+};
+/* ============ ПЛАВАЮЩЕЕ МЕНЮ ============ */
+const fab = document.getElementById("fab"), fabBtn = document.getElementById("fabBtn");
+fabBtn.onclick = e => { e.stopPropagation(); fabBtn.setAttribute("aria-expanded", fab.classList.toggle("open")); };
+document.addEventListener("click", e => { if(!fab.contains(e.target)) fab.classList.remove("open"); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") fab.classList.remove("open"); });
+
+/* ============ ФОН HERO: манекены-болванчики за столом (вид сверху) ============ */
+(function(){
+  const cv = document.getElementById("table-bg"), ctx = cv.getContext("2d");
+  const still = false; // фон всегда анимирован (по просьбе владельца)
+  const N = 10, hats = ["#00e5ff","#4da3ff","#9fd0ff","#2b7fe0"];
+  let W, H, cx, cy, R, t = 0, cards = [], raf;
+  const players = Array.from({length:N}, (_,i) => ({a:i/N*Math.PI*2, hat:i%3===0, c:hats[i%4], ph:Math.random()*6, spd:.8+Math.random()*1.4, pt:0}));
+  function size(){
+    const d = devicePixelRatio || 1, b = cv.getBoundingClientRect();
+    W = b.width; H = b.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+    cx = W*.5; cy = H*.5; R = Math.min(W,H)*.34;
+  }
+  function pos(p, r){ return [cx+Math.cos(p.a)*r, cy+Math.sin(p.a)*r*.9]; }
+  function throwCard(){
+    const f = players[Math.random()*N|0], g = players[Math.random()*N|0];
+    cards.push({f, g, k:0});
+  }
+  function head(x, y, p, big){
+    const s = Math.min(W,H)*.05;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(p.a+Math.PI/2+Math.sin(t*p.spd+p.ph)*.35);
+    ctx.fillStyle = "#0e3f94"; ctx.strokeStyle = "#4da3ff"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(0,s*.2,s*1.15,s*.6,0,0,7); ctx.fill(); ctx.stroke();      // плечи
+    ctx.beginPath(); ctx.arc(0,0,s*.62,0,7); ctx.fill(); ctx.stroke();                      // голова
+    if(p.hat){ ctx.fillStyle = "rgba(0,229,255,.25)"; ctx.strokeStyle = "#00e5ff";
+      ctx.beginPath(); ctx.arc(0,0,s*.95,0,7); ctx.fill(); ctx.stroke();                    // поля шляпы
+      ctx.fillStyle = "#00e5ff"; ctx.beginPath(); ctx.arc(0,0,s*.42,0,7); ctx.fill(); }     // тулья
+    ctx.restore();
+  }
+  function hand(p){          // рука «стучит» по столу
+    const k = Math.max(0, Math.sin(t*p.spd*3+p.ph)), r = R*(.62 - k*.18);
+    const [x,y] = pos(p, r); ctx.fillStyle = "rgba(0,229,255,"+(.3+k*.5)+")";
+    ctx.beginPath(); ctx.arc(x,y,5+k*4,0,7); ctx.fill();
+    if(k>.97) p.pt = 1;
+    if(p.pt>0){ ctx.strokeStyle = "rgba(0,229,255,"+p.pt+")"; ctx.beginPath(); ctx.arc(x,y,5+(1-p.pt)*30,0,7); ctx.stroke(); p.pt -= .04; }
+  }
+  function frame(){
+    t += .016; ctx.clearRect(0,0,W,H);
+    // стол
+    const g = ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*.95);
+    g.addColorStop(0,"#1a63c9"); g.addColorStop(1,"#0a2e6b");
+    ctx.fillStyle = g; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 2; ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.ellipse(cx,cy,R,R*.9,0,0,7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+    players.forEach(hand);
+    // карты в полёте
+    if(Math.random()<.05) throwCard();
+    cards = cards.filter(c => (c.k += .03) < 1);
+    cards.forEach(c => {
+      const [x1,y1] = pos(c.f,R*.6), [x2,y2] = pos(c.g,R*.6), k = c.k, e = k*k*(3-2*k);
+      ctx.save(); ctx.translate(x1+(x2-x1)*e, y1+(y2-y1)*e - Math.sin(k*Math.PI)*18); ctx.rotate(k*9);
+      ctx.fillStyle = "#fff"; ctx.fillRect(-5,-7,10,14); ctx.restore();
+    });
+    // фишки в центре
+    for(let i=0;i<5;i++){ const a=t*.6+i*1.26; ctx.fillStyle="rgba(77,163,255,.8)";
+      ctx.beginPath(); ctx.arc(cx+Math.cos(a)*R*.18, cy+Math.sin(a)*R*.16, 4, 0, 7); ctx.fill(); }
+    players.forEach(p => { const [x,y] = pos(p, R*1.22); head(x,y,p); });
+    if(!still) raf = requestAnimationFrame(frame);
+  }
+  size(); frame();
+  addEventListener("resize", () => { size(); if(still) frame(); });
+  document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if(!document.hidden && !still) frame(); });
+})();
+</script>
 </body>
 </html>
